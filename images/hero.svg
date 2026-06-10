@@ -1,0 +1,141 @@
+<svg width="1000" height="300" viewBox="0 0 1000 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="1000" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+      <animateTransform
+        attributeName="gradientTransform"
+        type="rotate"
+        from="0 500 150"
+        to="360 500 150"
+        dur="18s"
+        repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Neon glow -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft shadow -->
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Text gradient -->
+    <linearGradient id="textGradient" x1="250" y1="0" x2="750" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8">
+        <animate attributeName="stop-color" values="#38bdf8;#a78bfa;#22d3ee;#38bdf8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#a78bfa">
+        <animate attributeName="stop-color" values="#a78bfa;#22d3ee;#f472b6;#a78bfa" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#22d3ee">
+        <animate attributeName="stop-color" values="#22d3ee;#38bdf8;#a78bfa;#22d3ee" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="300" rx="28" fill="url(#bgGradient)"/>
+
+  <!-- Animated grid -->
+  <g opacity="0.12">
+    <path d="M0 60H1000 M0 120H1000 M0 180H1000 M0 240H1000" stroke="#ffffff"/>
+    <path d="M100 0V300 M200 0V300 M300 0V300 M400 0V300 M500 0V300 M600 0V300 M700 0V300 M800 0V300 M900 0V300" stroke="#ffffff"/>
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      values="0 0; 30 15; 0 0"
+      dur="8s"
+      repeatCount="indefinite"/>
+  </g>
+
+  <!-- Floating neon orbs -->
+  <circle cx="120" cy="75" r="8" fill="#38bdf8" filter="url(#glow)">
+    <animate attributeName="cy" values="75;95;75" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="850" cy="90" r="10" fill="#a78bfa" filter="url(#glow)">
+    <animate attributeName="cy" values="90;65;90" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="770" cy="225" r="7" fill="#22d3ee" filter="url(#glow)">
+    <animate attributeName="cy" values="225;205;225" dur="3.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="3.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="220" cy="215" r="6" fill="#f472b6" filter="url(#glow)">
+    <animate attributeName="cy" values="215;235;215" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="4.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Decorative moving line -->
+  <path d="M130 230 C280 170, 360 260, 500 205 C650 145, 730 235, 870 175"
+        stroke="#38bdf8"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.75"
+        filter="url(#glow)">
+    <animate attributeName="stroke" values="#38bdf8;#a78bfa;#22d3ee;#38bdf8" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Main card -->
+  <rect x="150" y="65" width="700" height="155" rx="26" fill="#020617" opacity="0.68" filter="url(#shadow)"/>
+  <rect x="151" y="66" width="698" height="153" rx="25" stroke="#38bdf8" stroke-opacity="0.35"/>
+
+  <!-- Terminal dots -->
+  <circle cx="190" cy="100" r="7" fill="#ef4444"/>
+  <circle cx="215" cy="100" r="7" fill="#f59e0b"/>
+  <circle cx="240" cy="100" r="7" fill="#22c55e"/>
+
+  <!-- Main text -->
+  <text x="500" y="145"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="46"
+        font-weight="800"
+        fill="url(#textGradient)"
+        filter="url(#glow)">
+    Hi, I'm Karan
+    <animate attributeName="opacity" values="0.75;1;0.75" dur="3s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="500" y="182"
+        text-anchor="middle"
+        font-family="Segoe UI, Arial, sans-serif"
+        font-size="19"
+        font-weight="500"
+        fill="#cbd5e1">
+    Developer • Builder • Creative Coder
+  </text>
+
+  <!-- Typing cursor -->
+  <rect x="722" y="166" width="3" height="22" fill="#38bdf8">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Moving shine over card -->
+  <rect x="-220" y="65" width="140" height="155" rx="26" fill="#ffffff" opacity="0.08" transform="skewX(-20)">
+    <animate attributeName="x" values="-220;1100" dur="5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Bottom small text -->
+  <text x="500" y="263"
+        text-anchor="middle"
+        font-family="Consolas, Monaco, monospace"
+        font-size="15"
+        fill="#94a3b8">
+    github.com/skipmare
+  </text>
+</svg>
